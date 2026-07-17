@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KROMA — Chapter One</title>
+<meta name="description" content="KROMA — Curated Electronic Experiences. Chapter One. July 25, Bali.">
+<meta property="og:title" content="KROMA — Chapter One">
+<meta property="og:description" content="A new Saturday ritual begins. July 25, Bali.">
+<meta property="og:type" content="website">
+<style>
+  /* ---- CONFIG ---------------------------------------------------- */
+  :root{
+    --black:#0B0B0B;
+    --black-2:#151515;
+    --gold:#A68B5B;
+    --grey:#D9D9D9;
+    --white:#F2F2EF;
+  }
+  /* ---------------------------------------------------------------- */
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html,body{
+    background:var(--black);
+    color:var(--white);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 24px;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:420px;
+    text-align:center;
+  }
+
+  /* ---- LOGO ---- */
+  .symbol{
+    width:52px;
+    height:auto;
+    margin:0 auto 40px;
+    display:block;
+  }
+  .symbol path{fill:var(--white)}
+
+  .wordmark{
+    font-size:13px;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    font-weight:400;
+    color:var(--white);
+    margin-bottom:56px;
+  }
+
+  /* ---- HEADER ---- */
+  .chapter{
+    font-size:11px;
+    letter-spacing:.3em;
+    text-indent:.3em;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+
+  h1{
+    font-size:26px;
+    font-weight:400;
+    letter-spacing:.16em;
+    text-indent:.16em;
+    line-height:1.4;
+    margin-bottom:18px;
+  }
+
+  .rule{
+    width:36px;
+    height:1px;
+    background:var(--gold);
+    margin:0 auto 18px;
+  }
+
+  .intro{
+    font-size:14px;
+    line-height:1.75;
+    color:var(--grey);
+    margin-bottom:44px;
+  }
+
+  /* ---- FORM ---- */
+  .field{margin-bottom:14px;text-align:left}
+
+  label{
+    display:block;
+    font-size:10px;
+    letter-spacing:.2em;
+    text-indent:.2em;
+    color:var(--gold);
+    margin-bottom:7px;
+    text-transform:uppercase;
+  }
+
+  input,select{
+    width:100%;
+    background:var(--black-2);
+    border:1px solid #262626;
+    color:var(--white);
+    font-family:inherit;
+    font-size:15px;
+    font-weight:300;
+    padding:13px 14px;
+    border-radius:0;
+    outline:none;
+    transition:border-color .25s ease;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%23A68B5B' d='M0 0h12L6 8z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    background-size:9px;
+    cursor:pointer;
+  }
+  input:focus,select:focus{border-color:var(--gold)}
+  input::placeholder{color:#4a4a4a}
+
+  button{
+    width:100%;
+    margin-top:22px;
+    background:var(--white);
+    color:var(--black);
+    border:none;
+    font-family:inherit;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.26em;
+    text-indent:.26em;
+    padding:16px;
+    cursor:pointer;
+    transition:opacity .25s ease;
+  }
+  button:hover{opacity:.82}
+  button:disabled{opacity:.4;cursor:default}
+
+  .note{
+    margin-top:26px;
+    font-size:11px;
+    line-height:1.7;
+    color:#5a5a5a;
+    letter-spacing:.04em;
+  }
+
+  .error{
+    margin-top:16px;
+    font-size:12px;
+    color:#b5533f;
+    min-height:16px;
+  }
+
+  /* ---- SUCCESS ---- */
+  #success{display:none}
+  #success.on{display:block;animation:fade .8s ease}
+  #form-view.off{display:none}
+
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  .success-title{
+    font-size:22px;
+    font-weight:400;
+    letter-spacing:.16em;
+    text-indent:.16em;
+    margin-bottom:18px;
+  }
+  .success-body{
+    font-size:14px;
+    line-height:1.75;
+    color:var(--grey);
+  }
+  .success-date{
+    margin-top:34px;
+    font-size:11px;
+    letter-spacing:.3em;
+    text-indent:.3em;
+    color:var(--gold);
+  }
+
+  footer{
+    margin-top:64px;
+    font-size:10px;
+    letter-spacing:.24em;
+    text-indent:.24em;
+    color:#3a3a3a;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- SYMBOL -->
+  <svg class="symbol" viewBox="0 0 295 612" xmlns="http://www.w3.org/2000/svg" aria-label="KROMA">
+    <path fill-rule="evenodd" d="M0 0 H295 V94 H197 V104 H295 V300 H202 V200 H90 V300 H0 V104 H102 V94 H0 Z M0 310 H295 V510 H90 V520 H295 V612 H0 V414 H204 V404 H0 Z"/>
+  </svg>
+
+  <div class="wordmark">KROMA</div>
+
+  <!-- FORM -->
+  <div id="form-view">
+    <div class="chapter">CHAPTER ONE</div>
+    <h1>THE PORTAL OPENS</h1>
+    <div class="rule"></div>
+    <p class="intro">
+      July 25 — Bali.<br>
+      A night built for people who feel the music<br>as much as we do.
+    </p>
+
+    <form id="rsvp" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Full name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@email.com" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone / WhatsApp</label>
+        <input type="tel" id="phone" name="phone" placeholder="+62 ..." required>
+      </div>
+
+      <div class="field">
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5+">5+</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="instagram">Instagram</label>
+        <input type="text" id="instagram" name="instagram" placeholder="@handle">
+      </div>
+
+      <button type="submit" id="submit">REQUEST ACCESS</button>
+      <div class="error" id="error"></div>
+    </form>
+
+    <p class="note">
+      Registration does not guarantee entry.<br>
+      Confirmed guests will be contacted directly.
+    </p>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success">
+    <div class="chapter">REQUEST RECEIVED</div>
+    <div class="success-title">YOU'RE ON THE LIST</div>
+    <div class="rule"></div>
+    <p class="success-body">
+      We'll be in touch with your confirmation.<br>
+      Keep an eye on your inbox.
+    </p>
+    <div class="success-date">JULY 25 — BALI</div>
+  </div>
+
+  <footer>CURATED ELECTRONIC EXPERIENCES</footer>
+</main>
+
+<script>
+  /* =====================================================
+     PEGA AQUÍ LA URL DEL APPS SCRIPT (termina en /exec)
+     ===================================================== */
+  const ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+  /* ===================================================== */
+
+  const form    = document.getElementById('rsvp');
+  const btn     = document.getElementById('submit');
+  const errBox  = document.getElementById('error');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errBox.textContent = '';
+
+    const data = {
+      name:      document.getElementById('name').value.trim(),
+      email:     document.getElementById('email').value.trim(),
+      phone:     document.getElementById('phone').value.trim(),
+      guests:    document.getElementById('guests').value,
+      instagram: document.getElementById('instagram').value.trim()
+    };
+
+    if (!data.name || !data.email || !data.phone) {
+      errBox.textContent = 'Please complete all required fields.';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      errBox.textContent = 'Please enter a valid email address.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'SENDING';
+
+    try {
+      await fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
+
+      document.getElementById('form-view').classList.add('off');
+      document.getElementById('success').classList.add('on');
+
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'REQUEST ACCESS';
+      errBox.textContent = 'Something went wrong. Please try again.';
+    }
+  });
+</script>
+</body>
+</html>
